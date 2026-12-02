@@ -1420,7 +1420,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           autocomplete="off"
           spellcheck="false"
         >
-        <div class="hidden sm:flex items-center gap-1 absolute right-2">
+        <div id="terminalSymbolButtonsBox" class="hidden sm:flex items-center gap-1 absolute right-2">
           <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#A3E635] px-2 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="¥" title="Insert ¥ (Cross of Lorraine / Key: =)">¥</button>
           <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#F3F4F6] px-2 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="¤" title="Insert ¤ (Change Key / Key: [)">¤</button>
           <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#F3F4F6] px-1.5 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="*" title="Insert * (Display Key)">*</button>
@@ -1544,7 +1544,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="text-[#F3F4F6]">
         <strong class="text-[#A3E635] font-mono">Practical Exam Task:</strong>
-        <span class="text-[#9CA3AF] ml-1">1) <code class="font-mono text-[#F3F4F6]">120NOVDACDXB¥BG</code> ➔ <code class="font-mono text-[#F3F4F6]">01Y1</code> • 2) PRINT (<code class="font-mono text-[#F3F4F6]">-</code>, <code class="font-mono text-[#F3F4F6]">9</code>, <code class="font-mono text-[#F3F4F6]">7TAW/</code>, <code class="font-mono text-[#F3F4F6]">6</code>) • 3) <code class="font-mono text-[#F3F4F6]">ER</code> • 4) APIS (<code class="font-mono text-[#F3F4F6]">3DOCS</code>, <code class="font-mono text-[#F3F4F6]">3CTCM</code>, <code class="font-mono text-[#F3F4F6]">3CTCE</code>) + <code class="font-mono text-[#F3F4F6]">WP</code> ➔ <code class="font-mono text-[#F3F4F6]">PQ</code> • 5) Issue Ticket (<code class="font-mono text-[#F3F4F6]">W¥PQ1N1.1¥ABG¥FINVAGT¥KP7¥ETR¥ER</code>).</span>
+        <span id="examTaskBarStepsText" class="text-[#9CA3AF] ml-1">1) <code class="font-mono text-[#F3F4F6]">120NOVDACDXB¥BG</code> ➔ <code class="font-mono text-[#F3F4F6]">01Y1</code> • 2) PRINT (<code class="font-mono text-[#F3F4F6]">-</code>, <code class="font-mono text-[#F3F4F6]">9</code>, <code class="font-mono text-[#F3F4F6]">7TAW/</code>, <code class="font-mono text-[#F3F4F6]">6</code>) • 3) <code class="font-mono text-[#F3F4F6]">ER</code> • 4) APIS (<code class="font-mono text-[#F3F4F6]">3DOCS</code>, <code class="font-mono text-[#F3F4F6]">3CTCM</code>, <code class="font-mono text-[#F3F4F6]">3CTCE</code>) + <code class="font-mono text-[#F3F4F6]">WP</code> ➔ <code class="font-mono text-[#F3F4F6]">PQ</code> • 5) Issue Ticket (<code class="font-mono text-[#F3F4F6]">W¥PQ1N1.1¥ABG¥FINVAGT¥KP7¥ETR¥ER</code>).</span>
       </div>
       <span id="examAttemptIdBadge" class="font-mono text-[11px] text-[#9CA3AF]">Attempt: —</span>
     </div>
@@ -1576,7 +1576,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
   <div id="confirmedPnrBanner" class="hidden bg-emerald-950/90 border-b border-emerald-500/60 px-4 py-1.5 flex items-center justify-between">
     <div class="flex items-center gap-3">
       <span class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-xs font-mono uppercase">PNR CONFIRMED</span>
-      <span class="text-xs text-emerald-200 font-mono">SABRE RECORD LOCATOR: <strong id="confirmedLocatorText" class="text-base text-white font-black tracking-widest ml-1">------</strong></span>
+      <span class="text-xs text-emerald-200 font-mono"><span id="confirmedLocatorLabel">SABRE RECORD LOCATOR:</span> <strong id="confirmedLocatorText" class="text-base text-white font-black tracking-widest ml-1">------</strong></span>
       <button id="btnCopyLocator" class="text-xs bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 px-2 py-0.5 rounded border border-emerald-600/50 transition font-mono">Copy</button>
     </div>
     <button id="btnViewFullConfirmedPnr" class="text-xs text-emerald-300 underline hover:text-white font-mono">View *A</button>
@@ -1645,7 +1645,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           <span id="mainframeCoordText" class="text-cyan-400">1S • Line: 01 • Col: 01</span>
           <span class="hidden sm:inline text-slate-500">Keys: I=Ignore&amp;Clean • MD/MU=Scroll • Ctrl+R=Refresh</span>
           <span id="liveDhakaClock" class="text-slate-300">DAC 12:00:00</span>
-          <span class="text-white font-bold">PCC: TWH8 (DAC-1S)</span>
+          <span id="footerPccBadge" class="text-white font-bold">PCC: TWH8 (DAC-1S)</span>
         </div>
       </div>
     </div>
@@ -2448,13 +2448,13 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
                 <span class="text-[#A3E635] font-semibold uppercase">Practical Terminal Examination</span>
                 <span class="text-[#9CA3AF]">Duration: 15 Minutes • Pass: 80%</span>
               </div>
-              <h2 class="text-xl font-bold text-[#F3F4F6]">15-Minute Practical Sabre GDS Exam</h2>
+              <h2 id="examCardPracticalTitle" class="text-xl font-bold text-[#F3F4F6]">15-Minute Practical Sabre GDS Exam</h2>
               <p class="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                 Starts an isolated exam workspace (<code class="font-mono text-[#F3F4F6]">/exams/session/:attemptId</code>) separate from Free Practice. The timer begins only when you click <strong>Start Practical Exam</strong> below.
               </p>
               <div class="bg-[#0B0F14] border border-[#26303D] rounded-lg p-4 space-y-2 text-xs text-[#9CA3AF]">
                 <div class="font-semibold text-[#F3F4F6]">Required Exam Tasks (5 Checkpoints — 20% Each):</div>
-                <ol class="list-decimal pl-4 space-y-1">
+                <ol id="examCardTasksList" class="list-decimal pl-4 space-y-1">
                   <li>Search &amp; sell a confirmed flight segment (<code class="font-mono text-[#F3F4F6]">120NOVDACDXB¥BG</code> ➔ <code class="font-mono text-[#F3F4F6]">01Y1</code>).</li>
                   <li>Add passenger name, agency phone, ticketing time limit, and received-from (<code class="font-mono text-[#F3F4F6]">-</code>, <code class="font-mono text-[#F3F4F6]">9</code>, <code class="font-mono text-[#F3F4F6]">7TAW/</code>, <code class="font-mono text-[#F3F4F6]">6</code>).</li>
                   <li>End and retrieve PNR (<code class="font-mono text-[#F3F4F6]">ER</code>) to generate a 6-character record locator.</li>
@@ -4614,25 +4614,140 @@ PHONES
           list.map(r => `<option value="${r.value}">${r.label}</option>`).join('');
       }
 
-      // Update Header Sub-Label
+      const isGal = activeGdsSystem === 'GALILEO';
+
+      // Update Header Sub-Label & Run Button Accent
       const subLbl = document.getElementById('termHeaderModeSubLabel');
       if (subLbl && currentWorkspaceContextTracker === 'FREE') {
-        subLbl.textContent = activeGdsSystem === 'GALILEO' ? 'Galileo (1G) Simulator' : 'Sabre (1S) Simulator';
+        subLbl.textContent = isGal ? 'Travelport+ (Galileo 1G)' : 'Sabre Red 360 (1S)';
+        subLbl.style.color = isGal ? '#38BDF8' : '#9CA3AF';
       }
 
-      // Refresh welcome transcript if current area has only welcome lines
+      const runBtn = document.getElementById('btnSendCommand');
+      if (runBtn) {
+        runBtn.className = isGal
+          ? 'bg-[#38BDF8] hover:opacity-90 text-[#0B0F14] font-semibold px-4 py-1.5 rounded transition'
+          : 'bg-[#A3E635] hover:opacity-90 text-[#0B0F14] font-semibold px-4 py-1.5 rounded transition';
+      }
+
+      // Update Command Input Symbol Helper Buttons
+      const symBox = document.getElementById('terminalSymbolButtonsBox');
+      if (symBox) {
+        const syms = isGal
+          ? [{ s: '/', t: 'Insert / (Carrier / SSR Separator)' }, { s: '*', t: 'Insert * (Display / Direct Link)' }, { s: '.', t: 'Insert . (Field Separator)' }]
+          : [{ s: '¥', t: 'Insert ¥ (Cross of Lorraine / Key: =)' }, { s: '¤', t: 'Insert ¤ (Change Key / Key: [)' }, { s: '*', t: 'Insert * (Display Key)' }];
+        symBox.innerHTML = syms.map((x, i) => `<button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] ${i === 0 ? (isGal ? 'text-[#38BDF8]' : 'text-[#A3E635]') : 'text-[#F3F4F6]'} px-2 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="${x.s}" title="${x.t}">${x.s}</button>`).join('');
+        symBox.querySelectorAll('.sabre-sym-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('terminalInput');
+            if (!inp) return;
+            const sym = btn.getAttribute('data-sym') || '';
+            const start = inp.selectionStart ?? inp.value.length;
+            const end = inp.selectionEnd ?? inp.value.length;
+            inp.value = inp.value.slice(0, start) + sym + inp.value.slice(end);
+            inp.focus();
+            inp.setSelectionRange(start + sym.length, start + sym.length);
+          });
+        });
+      }
+
+      // Update Terminal Footer Host ID & PCC
+      const coordEl = document.getElementById('mainframeCoordText');
+      if (coordEl) coordEl.textContent = isGal ? '1G • Line: 01 • Col: 01' : '1S • Line: 01 • Col: 01';
+      const pccEl = document.getElementById('footerPccBadge');
+      if (pccEl) pccEl.textContent = isGal ? 'PCC: 8MDJ (DAC-1G)' : 'PCC: TWH8 (DAC-1S)';
+
+      // Update Confirmed PNR Banner Labels
+      const locLbl = document.getElementById('confirmedLocatorLabel');
+      if (locLbl) locLbl.textContent = isGal ? 'GALILEO RECORD LOCATOR:' : 'SABRE RECORD LOCATOR:';
+      const viewPnrBtn = document.getElementById('btnViewFullConfirmedPnr');
+      if (viewPnrBtn) viewPnrBtn.textContent = isGal ? 'View *ALL' : 'View *A';
+
+      // Update Right Sidebar Search Placeholder
+      const csSearch = document.getElementById('cheatSheetSearch');
+      if (csSearch) csSearch.placeholder = isGal ? 'Search 40+ Galileo (1G) commands...' : 'Search 60+ Sabre commands...';
+
+      // Update PNR Status Badge Tooltips
+      const badgeTips = isGal ? {
+        badgeItin: 'Galileo: A20NOVDACDXB/BG then N1Y1',
+        badgeName: 'Galileo: N.TAWHA/MOKTADA AS SADAR MR',
+        badgePhone: 'Galileo: P.DACB*01980284967 SANAULLAH AIR',
+        badgeTicket: 'Galileo: T.TAU/19NOV or T.T*',
+        badgeReceived: 'Galileo: R.TAWHA',
+        badgeDocsContact: 'Galileo: SI.P1/SSRDOCSBGHK1/... • SI.P1/SSRCTCMYYHK1/... • SI.P1/SSRCTCEYYHK1/...',
+        badgePQ: 'Galileo: FQ / FQBB / FQBBK (*FF)',
+        badgeTktStatus: 'Galileo: TMU1FS/Z7/CBG then TKP (*HTE)'
+      } : {
+        badgeItin: 'Command prefix: 1 (Availability) then 0 (Sell seat, e.g. 01Y1)',
+        badgeName: 'Command prefix: - (Passenger name, e.g. -TAWHA/MOKTADA MR)',
+        badgePhone: 'Command prefix: 9 (Agency contact, e.g. 9 MTTCTC01980284967REFTAWHA)',
+        badgeTicket: 'Command prefix: 7 (Ticketing time limit: 7TAW/)',
+        badgeReceived: 'Command prefix: 6 (Received-from, e.g. 6TAWHA)',
+        badgeDocsContact: 'Command prefix: 3 (APIS & Contact: 3DOCS, 3CTCM, 3CTCE)',
+        badgePQ: 'Pricing commands: WP then PQ',
+        badgeTktStatus: 'Ticketing command: W¥PQ1N1.1¥ABG¥FINVAGT¥KP7¥ETR¥ER'
+      };
+      Object.entries(badgeTips).forEach(([id, tip]) => {
+        const el = document.getElementById(id);
+        if (el) el.title = tip;
+      });
+
+      // Update Top Bar Buttons for Galileo vs Sabre
+      const realImpBtn = document.getElementById('btnOpenRealSabreImporter');
+      if (realImpBtn) realImpBtn.textContent = isGal ? '🌐 Open Galileo PNR' : '🌐 Open Real Sabre PNR';
+      const refDemoBtn = document.getElementById('btnLoadTicketedRefundDemoPnr');
+      if (refDemoBtn) refDemoBtn.textContent = isGal ? '🎫 Galileo Refund/Void' : '🎫 Practise Refund/Reissue';
+
+      // Update Practical Exam Task Bar & Exam Centre Card
+      const examTitle = document.getElementById('examCardPracticalTitle');
+      if (examTitle) examTitle.textContent = isGal ? '15-Minute Practical Galileo (1G) GDS Exam' : '15-Minute Practical Sabre GDS Exam';
+      const examList = document.getElementById('examCardTasksList');
+      if (examList) {
+        examList.innerHTML = isGal ? `
+          <li>Search &amp; sell a confirmed flight segment (<code class="font-mono text-[#F3F4F6]">A20NOVDACDXB/BG</code> ➔ <code class="font-mono text-[#F3F4F6]">N1Y1</code>).</li>
+          <li>Add passenger name, agency phone, ticketing time limit, and received-from (<code class="font-mono text-[#F3F4F6]">N.</code>, <code class="font-mono text-[#F3F4F6]">P.</code>, <code class="font-mono text-[#F3F4F6]">T.TAU/19NOV</code>, <code class="font-mono text-[#F3F4F6]">R.</code>).</li>
+          <li>End and retrieve PNR (<code class="font-mono text-[#F3F4F6]">ER</code>) to generate a 6-character record locator.</li>
+          <li>Add mandatory APIS passport &amp; Res 830d SSRs (<code class="font-mono text-[#F3F4F6]">SI.P1/SSRDOCS...</code>, <code class="font-mono text-[#F3F4F6]">SI.P1/SSRCTCM...</code>, <code class="font-mono text-[#F3F4F6]">SI.P1/SSRCTCE...</code>) and quote fare (<code class="font-mono text-[#F3F4F6]">FQ</code>).</li>
+          <li>Store ticketing modifiers and issue the 13-digit e-ticket (<code class="font-mono text-[#F3F4F6]">TMU1FS/Z7/CBG</code> ➔ <code class="font-mono text-[#F3F4F6]">TKP</code>).</li>
+        ` : `
+          <li>Search &amp; sell a confirmed flight segment (<code class="font-mono text-[#F3F4F6]">120NOVDACDXB¥BG</code> ➔ <code class="font-mono text-[#F3F4F6]">01Y1</code>).</li>
+          <li>Add passenger name, agency phone, ticketing time limit, and received-from (<code class="font-mono text-[#F3F4F6]">-</code>, <code class="font-mono text-[#F3F4F6]">9</code>, <code class="font-mono text-[#F3F4F6]">7TAW/</code>, <code class="font-mono text-[#F3F4F6]">6</code>).</li>
+          <li>End and retrieve PNR (<code class="font-mono text-[#F3F4F6]">ER</code>) to generate a 6-character record locator.</li>
+          <li>Add mandatory APIS passport and IATA Res 830d contact SSRs (<code class="font-mono text-[#F3F4F6]">3DOCS</code>, <code class="font-mono text-[#F3F4F6]">3CTCM</code>, <code class="font-mono text-[#F3F4F6]">3CTCE</code>) and store fare (<code class="font-mono text-[#F3F4F6]">WP</code> ➔ <code class="font-mono text-[#F3F4F6]">PQ</code>).</li>
+          <li>Issue the 13-digit electronic ticket (<code class="font-mono text-[#F3F4F6]">W¥PQ1N1.1¥ABG¥FINVAGT¥KP7¥ETR¥ER</code>).</li>
+        `;
+      }
+      const examTaskSteps = document.getElementById('examTaskBarStepsText');
+      if (examTaskSteps) {
+        examTaskSteps.innerHTML = isGal
+          ? '1) <code class="font-mono text-[#F3F4F6]">A20NOVDACDXB/BG</code> ➔ <code class="font-mono text-[#F3F4F6]">N1Y1</code> • 2) PRINT (<code class="font-mono text-[#F3F4F6]">N.</code>, <code class="font-mono text-[#F3F4F6]">P.</code>, <code class="font-mono text-[#F3F4F6]">T.TAU/19NOV</code>, <code class="font-mono text-[#F3F4F6]">R.</code>) • 3) <code class="font-mono text-[#F3F4F6]">ER</code> • 4) APIS (<code class="font-mono text-[#F3F4F6]">SI.P1/SSRDOCS...</code>, <code class="font-mono text-[#F3F4F6]">SSRCTCM</code>, <code class="font-mono text-[#F3F4F6]">SSRCTCE</code>) + <code class="font-mono text-[#F3F4F6]">FQ</code> • 5) Issue (<code class="font-mono text-[#F3F4F6]">TMU1FS/Z7/CBG</code> ➔ <code class="font-mono text-[#F3F4F6]">TKP</code>).'
+          : '1) <code class="font-mono text-[#F3F4F6]">120NOVDACDXB¥BG</code> ➔ <code class="font-mono text-[#F3F4F6]">01Y1</code> • 2) PRINT (<code class="font-mono text-[#F3F4F6]">-</code>, <code class="font-mono text-[#F3F4F6]">9</code>, <code class="font-mono text-[#F3F4F6]">7TAW/</code>, <code class="font-mono text-[#F3F4F6]">6</code>) • 3) <code class="font-mono text-[#F3F4F6]">ER</code> • 4) APIS (<code class="font-mono text-[#F3F4F6]">3DOCS</code>, <code class="font-mono text-[#F3F4F6]">3CTCM</code>, <code class="font-mono text-[#F3F4F6]">3CTCE</code>) + <code class="font-mono text-[#F3F4F6]">WP</code> ➔ <code class="font-mono text-[#F3F4F6]">PQ</code> • 5) Issue Ticket (<code class="font-mono text-[#F3F4F6]">W¥PQ1N1.1¥ABG¥FINVAGT¥KP7¥ETR¥ER</code>).';
+      }
+
+      // Refresh welcome transcript cleanly whenever switching GDS
       const sess = typeof areaSessions !== 'undefined' ? areaSessions[currentArea] : null;
-      if (sess && sess.draft && sess.draft.segments.length === 0 && sess.draft.names.length === 0 && sess.transcript.length <= 3) {
-        initWelcomeTranscript(currentArea);
+      if (sess && sess.draft) {
+        if (sess.draft.segments.length === 0 && sess.draft.names.length === 0) {
+          initWelcomeTranscript(currentArea);
+        } else if (!opts.silent) {
+          sess.transcript.push({
+            type: 'header',
+            text: isGal
+              ? `SWITCHED TO TRAVELPORT+ (GALILEO 1G) WORKSPACE  •  WORK AREA [${currentArea}]  •  PCC: 8MDJ (1G)`
+              : `SWITCHED TO SABRE RED 360 WORKSPACE  •  WORK AREA [${currentArea}]  •  PCC: TWH8 (1S)`
+          });
+        }
         if (typeof renderTerminal === 'function') renderTerminal();
       }
 
-      if (typeof renderPFKeysBar === 'function') renderPFKeysBar();
+      if (typeof renderFKeysTopBar === 'function') renderFKeysTopBar();
+      if (typeof renderCheatSheet === 'function') renderCheatSheet();
       if (typeof updateStatusBadges === 'function') updateStatusBadges();
+      if (typeof updateLiveInspectorUI === 'function') updateLiveInspectorUI();
       if (typeof renderGuidedLearnPage === 'function') renderGuidedLearnPage();
       if (typeof renderExamsCenterPage === 'function') renderExamsCenterPage();
       if (!opts.silent && typeof showToast === 'function') {
-        showToast(activeGdsSystem === 'GALILEO' ? 'Switched to Travelport+ (Galileo 1G) GDS' : 'Switched to Sabre Red 360 (1S) GDS');
+        showToast(isGal ? 'Switched to Travelport+ (Galileo 1G) Workspace' : 'Switched to Sabre Red 360 (1S) Workspace');
       }
     }
 
@@ -7077,7 +7192,7 @@ PHONES
           badge.addEventListener('click', (e) => {
             const line = e.currentTarget.getAttribute('data-line');
             const cls = e.currentTarget.getAttribute('data-class');
-            executeCrypticCommand(`0${selectedSeatsCount}${cls}${line}`);
+            executeCrypticCommand(activeGdsSystem === 'GALILEO' ? `N${selectedSeatsCount}${cls}${line}` : `0${selectedSeatsCount}${cls}${line}`);
           });
         });
 
@@ -7096,7 +7211,7 @@ PHONES
             const paxCount = parseInt(card.querySelector('.drawer-pax-select')?.value || '1', 10);
             const clsVal = card.querySelector('.drawer-cls-select')?.value || 'Y';
             selectedSeatsCount = paxCount;
-            executeCrypticCommand(`0${paxCount}${clsVal}${f.line}`);
+            executeCrypticCommand(activeGdsSystem === 'GALILEO' ? `N${paxCount}${clsVal}${f.line}` : `0${paxCount}${clsVal}${f.line}`);
           });
         }
         const menuToggle = card.querySelector('.drawer-sell-menu-toggle');
@@ -11374,6 +11489,23 @@ PHONES
     function getNextRecommendedStepCommand() {
       const session = areaSessions[currentArea];
       const draft = session.draft;
+      if (activeGdsSystem === 'GALILEO') {
+        if (!session.currentAvail && draft.segments.length === 0) return 'A20NOVDACDXB/BG';
+        if (draft.segments.length === 0) return 'N1Y1';
+        if (draft.names.length === 0) return 'N.TAWHA/MOKTADA AS SADAR MR';
+        if (draft.phones.length === 0) return 'P.DACB*01980284967 SANAULLAH AIR';
+        if (!draft.ticketLimit) return 'T.TAU/19NOV';
+        if (!draft.receivedFrom) return 'R.TAWHA';
+        if (!draft.isConfirmed) return 'ER';
+        const ssrUp = (draft.ssr || []).map(x => String(x).toUpperCase());
+        if (!ssrUp.some(x => x.includes('DOCS'))) return 'SI.P1/SSRDOCSBGHK1/P/BGD/B09845217/BGD/14AUG98/M/15OCT34/TAWHA/MOKTADA';
+        if (!ssrUp.some(x => x.includes('CTCM'))) return 'SI.P1/SSRCTCMYYHK1/01980284967';
+        if (!ssrUp.some(x => x.includes('CTCE'))) return 'SI.P1/SSRCTCEYYHK1/MOKTADA200644//GMAIL.COM';
+        if (!draft.priceQuote) return 'FQ';
+        if (!draft.galileoModifiers) return 'TMU1FS/Z7/CBG';
+        if (!draft.ticketIssued) return 'TKP';
+        return '*HTE';
+      }
       if (!session.currentAvail && draft.segments.length === 0) return '115NOVDACDXB';
       if (draft.segments.length === 0) return '01Y1';
       if (draft.names.length === 0) return '-TAWHA/MOKTADA AS SADAR MR';
@@ -11397,7 +11529,7 @@ PHONES
 
       const paxHtml = draft.names.length > 0
         ? draft.names.map(n => `<div class="font-mono text-emerald-300 bg-slate-900/90 px-2 py-1 rounded border border-slate-800">${n.index}.1 ${n.fullName}</div>`).join('')
-        : `<div class="text-slate-500 italic">No passengers added yet (-TAWHA/MOKTADA MR)</div>`;
+        : `<div class="text-slate-500 italic">No passengers added yet (${activeGdsSystem === 'GALILEO' ? 'N.TAWHA/MOKTADA MR' : '-TAWHA/MOKTADA MR'})</div>`;
 
       const segHtml = draft.segments.length > 0
         ? draft.segments.map(seg => `
@@ -11900,6 +12032,74 @@ PHONES
       { cat: 'queues', label: 'Daily Ticket Sales Audit (DQB*)', cmd: 'DQB*', desc: 'Displays daily agency E-Ticket sales & BSP settlement report' }
     ];
 
+    const GALILEO_CHEAT_SHEET_COMMANDS = [
+      // Sign-on & Encode/Decode
+      { cat: 'avail', label: 'Sign-On to Travelport+ (1G)', cmd: 'SON/ZTW', desc: 'Sign on to Galileo work area with agent sine' },
+      { cat: 'avail', label: 'Check Active Work Area', cmd: 'OP/W*', desc: 'Display active Galileo work area & PCC 8MDJ' },
+      { cat: 'avail', label: 'Encode City (Dhaka)', cmd: '.CEDHAKA', desc: 'Official Galileo city encode (no space)' },
+      { cat: 'avail', label: 'Decode Airport (DAC)', cmd: '.CDDAC', desc: 'Official Galileo airport/city decode' },
+      { cat: 'avail', label: 'Encode Airline (Biman)', cmd: '.AEBIMAN', desc: 'Official Galileo airline encode' },
+      { cat: 'avail', label: 'Decode Airline (BG)', cmd: '.ADBG', desc: 'Decode 2-letter airline code & 3-digit prefix' },
+      { cat: 'avail', label: 'Decode Country (BD)', cmd: '.LDBD', desc: 'Decode 2-letter ISO country code' },
+      { cat: 'avail', label: 'Decode Aircraft (738)', cmd: '.ED738', desc: 'Decode aircraft equipment code' },
+
+      // Availability & Sell
+      { cat: 'avail', label: 'Availability DAC–DXB (Biman BG)', cmd: 'A20NOVDACDXB/BG', desc: 'Official Galileo carrier-filtered availability' },
+      { cat: 'avail', label: 'Direct Carrier Display (*BG)', cmd: 'A20NOVDACDXB*BG', desc: 'Direct link into Biman carrier-specific display' },
+      { cat: 'avail', label: 'Availability DAC–SIN (SQ)', cmd: 'A25DECDACSIN/SQ', desc: 'Search Singapore Airlines flights on 25DEC' },
+      { cat: 'avail', label: 'Availability DAC–BKK', cmd: 'A20NOVDACBKK', desc: 'All carriers availability Dhaka to Bangkok' },
+      { cat: 'avail', label: 'Availability Next Day (+1)', cmd: 'A+1', desc: 'Shift current Galileo availability +1 day' },
+      { cat: 'avail', label: 'Sell 1 Y-Class Seat Line 1', cmd: 'N1Y1', desc: 'Official Galileo sell entry (N + Seats + Class + Line)' },
+      { cat: 'avail', label: 'Sell 2 Y-Class Seats Line 1', cmd: 'N2Y1', desc: 'Sell 2 Economy seats from line 1' },
+
+      // Mandatory PNR (PRINT) & Display
+      { cat: 'pnr', label: 'Add Adult Passenger Name', cmd: 'N.TAWHA/MOKTADA AS SADAR MR', desc: 'Galileo Name field (N.SURNAME/GIVEN TITLE)' },
+      { cat: 'pnr', label: 'Add Agency Contact Phone', cmd: 'P.DACB*01980284967 SANAULLAH AIR', desc: 'Galileo Phone field (P.CITY+TYPE*NUMBER)' },
+      { cat: 'pnr', label: 'Ticketing Time Limit (TAU)', cmd: 'T.TAU/19NOV', desc: 'Set ticketing arrangement date' },
+      { cat: 'pnr', label: 'Ticketed Indicator (T*)', cmd: 'T.T*', desc: 'Mark booking file as already ticketed' },
+      { cat: 'pnr', label: 'Received From (R.)', cmd: 'R.TAWHA', desc: 'Record who authorized the booking' },
+      { cat: 'pnr', label: 'End & Retrieve Booking File', cmd: 'ER', desc: 'Save PNR and generate 6-character Galileo locator' },
+      { cat: 'pnr', label: 'Ignore & Retrieve (IR)', cmd: 'IR', desc: 'Refresh committed booking file from host' },
+      { cat: 'pnr', label: 'Display Full Booking File', cmd: '*ALL', desc: 'Show complete Galileo PNR (*ALL or *R)' },
+      { cat: 'pnr', label: 'Cancel Entire Itinerary', cmd: 'XI', desc: 'Cancel all booked flight segments' },
+      { cat: 'pnr', label: 'Ignore Work Area', cmd: 'I', desc: 'Clear uncommitted changes from work area' },
+
+      // Official APIS & Res 830d SSRs
+      { cat: 'ssr', label: 'APIS Passport (SSRDOCS)', cmd: 'SI.P1/SSRDOCSBGHK1/P/BGD/B09845217/BGD/14AUG98/M/15OCT34/TAWHA/MOKTADA', desc: 'Official Travelport+ manual SSR DOCS format' },
+      { cat: 'ssr', label: 'IATA 830d Mobile (SSRCTCM)', cmd: 'SI.P1/SSRCTCMYYHK1/01980284967', desc: 'Passenger mobile contact for disruption alerts' },
+      { cat: 'ssr', label: 'IATA 830d Email (SSRCTCE)', cmd: 'SI.P1/SSRCTCEYYHK1/MOKTADA200644//GMAIL.COM', desc: 'Passenger email contact (use // for @)' },
+      { cat: 'ssr', label: 'Special Meal (VGML)', cmd: 'SI.P1/VGML', desc: 'Request Vegetarian Meal for Passenger 1' },
+      { cat: 'ssr', label: 'Display All SSRs (*SI)', cmd: '*SI', desc: 'Inspect all APIS, CTCM, CTCE, and meal SSRs' },
+
+      // Pricing, Fare Build, Currency & Ticketing
+      { cat: 'price', label: 'Fare Display DAC–DXB (FD)', cmd: 'FD20NOVDACDXB/BG', desc: 'Display published fares for Biman BG' },
+      { cat: 'price', label: 'Fare Quote & File FF1 (FQ)', cmd: 'FQ', desc: 'Price booked classes and file FF1 in PNR' },
+      { cat: 'price', label: 'Fare Quote Best Buy (FQBB)', cmd: 'FQBB', desc: 'Quote lowest available class' },
+      { cat: 'price', label: 'Best Buy Auto-Rebook (FQBBK)', cmd: 'FQBBK', desc: 'Rebook into lowest available class & file FF1' },
+      { cat: 'price', label: 'Best Buy Info Only (FQBA)', cmd: 'FQBA', desc: 'Lowest fare irrespective of availability (not filed)' },
+      { cat: 'price', label: 'Best Buy Comparison (FQBC)', cmd: 'FQBC', desc: 'Compare booked vs lowest fare savings (not filed)' },
+      { cat: 'price', label: 'Display Filed Fares (*FF)', cmd: '*FF', desc: 'Show stored Filed Fare FF1 breakdown' },
+      { cat: 'price', label: 'Baggage & Ancillaries (FQ/DAS*)', cmd: 'FQ/DAS*', desc: 'Quote fare with validated baggage & ancillary fees' },
+      { cat: 'price', label: 'Airline Ancillary Catalog (DAS*BG)', cmd: 'DAS*BG', desc: 'View carrier paid baggage, seats & lounge fees' },
+      { cat: 'price', label: 'Currency Convert BSR (FZS)', cmd: 'FZSBDT50000USD', desc: 'Convert BDT 50,000 to USD at Bank Selling Rate' },
+      { cat: 'price', label: 'Convert NUC at IATA ROE (FZI)', cmd: 'FZINUC500.00BDT', desc: 'Convert NUC 500.00 to BDT at IATA ROE' },
+      { cat: 'price', label: 'Manual Fare Build Create (FBC)', cmd: 'FBC', desc: 'Initialize manual fare build mask' },
+      { cat: 'price', label: 'Manual Fare Build Update (FBU)', cmd: 'FBUFB/YBDOW', desc: 'Update Fare Basis in manual fare build' },
+      { cat: 'price', label: 'File Manual Fare (FBF)', cmd: 'FBF', desc: 'File manual fare build as FF1' },
+      { cat: 'price', label: 'Ticket Modifiers (TMU1FS/Z7/CBG)', cmd: 'TMU1FS/Z7/CBG', desc: 'Store Cash FOP (FS), 7% comm (Z7) & carrier BG' },
+      { cat: 'price', label: 'Issue E-Ticket (TKP)', cmd: 'TKP', desc: 'Issue 13-digit Electronic Ticket from FF1' },
+
+      // Post-Ticketing (ETR, Void, Refund, Queues)
+      { cat: 'reissue', label: 'Display E-Ticket Record (*HTE)', cmd: '*HTE', desc: 'Display Electronic Ticket Record & coupon status' },
+      { cat: 'reissue', label: 'Display E-Ticket (*TE/)', cmd: '*TE/', desc: 'Alternative Galileo E-Ticket record display' },
+      { cat: 'reissue', label: 'Void E-Ticket (TRV/)', cmd: 'TRV/9971234567890', desc: 'Same-day BSP void by 13-digit ticket number' },
+      { cat: 'reissue', label: 'Automated Refund (TRNE)', cmd: 'TRNE9971234567890/18NOV26', desc: 'Official Travelport+ automated e-ticket refund' },
+      { cat: 'reissue', label: 'Queue Count All (QCA)', cmd: 'QCA', desc: 'Display PNR counts across all agency queues' },
+      { cat: 'reissue', label: 'Enter Queue 1 (Q/1)', cmd: 'Q/1', desc: 'Open Queue 1 and display first booking file' },
+      { cat: 'reissue', label: 'Remove From Queue (QR)', cmd: 'QR', desc: 'Remove active PNR from current queue' },
+      { cat: 'reissue', label: 'Exit Queue Ignore (QXI)', cmd: 'QXI', desc: 'Sign out of queue and ignore active PNR' }
+    ];
+
     let currentGuideFilter = 'all';
 
     function renderCheatSheet() {
@@ -11907,7 +12107,8 @@ PHONES
       const searchVal = document.getElementById('cheatSheetSearch').value.toLowerCase().trim();
       container.innerHTML = '';
 
-      const filtered = CHEAT_SHEET_COMMANDS.filter(item => {
+      const sourceList = activeGdsSystem === 'GALILEO' ? GALILEO_CHEAT_SHEET_COMMANDS : CHEAT_SHEET_COMMANDS;
+      const filtered = sourceList.filter(item => {
         const matchesCat = currentGuideFilter === 'all' || item.cat === currentGuideFilter;
         const matchesSearch = !searchVal || 
           item.cmd.toLowerCase().includes(searchVal) || 
@@ -11948,6 +12149,17 @@ PHONES
           if (/^(WP|PQ|W[‡¥+]PQ|3|PE[‡¥]|-1|D1|EWR)/.test(cmd) && (draft.segments.length === 0 || draft.names.length === 0)) {
             ensureAutoReadyForTicketing(draft);
             draft.candidatePrice = JSON.parse(JSON.stringify(draft.priceQuote));
+          }
+          if (activeGdsSystem === 'GALILEO' && /^(FQ|FBC|FBU|FBF|TMU|TKP|SI\.)/.test(cmd) && (draft.segments.length === 0 || draft.names.length === 0)) {
+            ensureAutoReadyForTicketing(draft);
+            draft.candidatePrice = JSON.parse(JSON.stringify(draft.priceQuote));
+          }
+          if (activeGdsSystem === 'GALILEO' && /^(\*HTE|\*TE\/|TRV\/|TRVE\/|TRNE)/.test(cmd) && (!draft.ticketIssued || !draft.ticketNumber)) {
+            ensureAutoReadyForTicketing(draft);
+            draft.ticketNumber = '9971234567890';
+            draft.ticketIssued = true;
+            draft.ticketStatus = 'OPEN';
+            draft.ticketIssueStamp = '18NOV26/1000';
           }
           if (/^(WV|WETRV|WFRA|WFR|WTRX|W[‡¥+]PQR|WETRL)/.test(cmd) && (!draft.ticketIssued || !draft.ticketNumber)) {
             ensureAutoReadyForTicketing(draft);
@@ -15489,12 +15701,22 @@ HEALTH   : ${info.health}`
         if (isExam) {
           document.getElementById('ticketComparisonStrip')?.classList.add('hidden');
         }
+        const isGal = activeGdsSystem === 'GALILEO';
+        if (areaSessions['A'] && areaSessions['A'].draft && areaSessions['A'].draft.segments.length === 0 && areaSessions['A'].draft.names.length === 0) {
+          initWelcomeTranscript('A');
+          renderTerminal();
+        }
         const subLbl = document.getElementById('termHeaderModeSubLabel');
         if (subLbl) {
           subLbl.textContent = isExam
-            ? 'Exam Workspace'
-            : (ctxName === 'GUIDED' ? 'Guided Learning Workspace' : 'Practice Simulator');
+            ? (isGal ? 'Galileo (1G) Exam Workspace' : 'Sabre (1S) Exam Workspace')
+            : (ctxName === 'GUIDED'
+              ? (isGal ? 'Galileo (1G) Guided Workspace' : 'Sabre (1S) Guided Workspace')
+              : (isGal ? 'Travelport+ (Galileo 1G)' : 'Sabre Red 360 (1S)'));
+          subLbl.style.color = isGal ? '#38BDF8' : '#9CA3AF';
         }
+        if (typeof renderFKeysTopBar === 'function') renderFKeysTopBar();
+        if (typeof renderCheatSheet === 'function') renderCheatSheet();
       }
 
       // 2. FEATURES PAGE DATA & RENDERER (5 Groups, Max 3-Col Grid, Outline SVG Icons)
@@ -16051,6 +16273,7 @@ HEALTH   : ${info.health}`
             if (currentGuidedStepIdx > 0) {
               currentGuidedStepIdx--;
               renderGuidedLearnPage();
+      if (typeof setActiveGdsSystem === 'function') setActiveGdsSystem(activeGdsSystem, { silent: true, force: true });
             }
           });
           document.getElementById('btnLearnNextLesson')?.addEventListener('click', () => {
@@ -16535,6 +16758,9 @@ HEALTH   : ${info.health}`
       document.getElementById('btnExamCenterStartPractical')?.addEventListener('click', startNewPracticalExamAttempt);
       document.querySelectorAll('.gds-switch-btn').forEach(btn => {
         btn.addEventListener('click', () => setActiveGdsSystem(btn.getAttribute('data-gds')));
+      });
+      document.getElementById('btnDashOpenTerminal')?.addEventListener('click', () => {
+        setActiveGdsSystem('SABRE', { silent: true });
       });
       document.getElementById('btnDashOpenGalileoTerminal')?.addEventListener('click', () => {
         setActiveGdsSystem('GALILEO', { silent: true });
@@ -17289,19 +17515,21 @@ HEALTH   : ${info.health}`
       } catch (e) {}
 
       executeFKeyMacro = function(fKeyIndex) {
-        const fkObj = userProgrammableFKeys[fKeyIndex];
+        const activeFKeys = activeGdsSystem === 'GALILEO' ? GALILEO_DEFAULT_FKEYS : userProgrammableFKeys;
+        const fkObj = activeFKeys[fKeyIndex];
         if (!fkObj || !fkObj.cmd) return;
 
         // Visual flash feedback on the active F-Key button
+        const ringColor = activeGdsSystem === 'GALILEO' ? 'ring-[#38BDF8]' : 'ring-[#A3E635]';
         const btnEl = document.querySelector(`.custom-fkey-btn[data-fkidx="${fKeyIndex}"]`);
         if (btnEl) {
-          btnEl.classList.add('ring-2', 'ring-[#A3E635]');
-          setTimeout(() => btnEl.classList.remove('ring-2', 'ring-[#A3E635]'), 350);
+          btnEl.classList.add('ring-2', ringColor);
+          setTimeout(() => btnEl.classList.remove('ring-2', ringColor), 350);
         }
 
-        // Split macro by ';' or newline so multi-command Fast PNR macros run sequentially!
+        // Split macro by ';', '§', or newline so multi-command Fast PNR macros run sequentially!
         const steps = fkObj.cmd
-          .split(/[;\n]+/)
+          .split(/[;§\n]+/)
           .map(s => s.trim())
           .filter(Boolean);
         if (steps.length === 0) return;
@@ -17317,17 +17545,21 @@ HEALTH   : ${info.health}`
         if (bar) bar.classList.remove('hidden');
         const container = document.getElementById('fKeysButtonsContainer');
         if (!container) return;
-        container.innerHTML = userProgrammableFKeys.map((fk, idx) => {
+        const isGal = activeGdsSystem === 'GALILEO';
+        const activeFKeys = isGal ? GALILEO_DEFAULT_FKEYS : userProgrammableFKeys;
+        const accentText = isGal ? 'text-[#38BDF8]' : 'text-[#A3E635]';
+        const accentHover = isGal ? 'hover:border-[#38BDF8]' : 'hover:border-[#A3E635]';
+        container.innerHTML = activeFKeys.map((fk, idx) => {
           const shortCmd = fk.cmd.length > 14 ? fk.cmd.slice(0, 12) + '…' : fk.cmd;
           return `
-            <div class="inline-flex items-center bg-[#0B0F14] border border-[#26303D] hover:border-[#A3E635] rounded overflow-hidden shrink-0 transition">
+            <div class="inline-flex items-center bg-[#0B0F14] border border-[#26303D] ${accentHover} rounded overflow-hidden shrink-0 transition">
               <button
                 type="button"
                 data-fkidx="${idx}"
                 class="custom-fkey-btn px-2 py-1 text-[#F3F4F6] whitespace-nowrap flex items-center gap-1 cursor-pointer"
                 title="Click or press ${fk.key} to run: ${fk.cmd.replace(/"/g, '&quot;')}"
               >
-                <strong class="text-[#A3E635]">${fk.key}</strong>
+                <strong class="${accentText}">${fk.key}</strong>
                 <span class="text-[#F3F4F6] font-medium">${fk.label}</span>
                 <span class="text-[9px] text-cyan-300/90 hidden sm:inline">(${shortCmd})</span>
               </button>
