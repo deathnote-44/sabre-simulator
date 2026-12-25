@@ -1586,7 +1586,81 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
       color: #0B0F14 !important;
     }
 
-  </style>
+  
+    /* === MY AIR Audit Accessibility & Layout Fixes === */
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #A3E635 !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.25) !important;
+    }
+
+    body[data-gds="GALILEO"] a:focus-visible,
+    body[data-gds="GALILEO"] button:focus-visible,
+    body[data-gds="GALILEO"] input:focus-visible,
+    body[data-gds="GALILEO"] select:focus-visible,
+    body[data-gds="GALILEO"] textarea:focus-visible,
+    body[data-gds="GALILEO"] [tabindex]:focus-visible,
+    .galileo-mode a:focus-visible,
+    .galileo-mode button:focus-visible {
+      outline-color: #38BDF8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    :focus:not(:focus-visible) {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Fix F1-F12 bar internal horizontal overflow */
+    #fKeysButtonsContainer {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      overflow-x: visible !important;
+      row-gap: 4px !important;
+    }
+
+    /* Fix tofu glyph rendering on F-key buttons */
+    #fKeysButtonsContainer button {
+      font-family: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, "Segoe UI Symbol", "Apple Color Emoji", "Noto Color Emoji", monospace !important;
+      white-space: nowrap;
+    }
+
+    /* Fix #cheatSheetList internal horizontal overflow */
+    #cheatSheetList {
+      overflow-x: hidden !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #cheatSheetList > *,
+    #cheatSheetList .inline-block,
+    #cheatSheetList code,
+    #cheatSheetList pre,
+    #cheatSheetList button {
+      max-width: 100% !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      white-space: normal !important;
+    }
+    /* === End MY AIR Audit Fixes === */
+</style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -1607,10 +1681,11 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
   <!-- AUTHENTIC SABRE RED 360 (CERT) MINIMALISTIC DARK WORKSPACE (Exact Match to Screenshot 2026-11-09 192526.jpg) -->
   <!-- 1. Minimalist Terminal Header (48-56px height, Monochrome SVG Mark + Wordmark, Clean Context) -->
   <div id="terminalWorkspaceWrapper" class="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#0B0F14]">
+  <h1 class="sr-only">MY AIR Dual-GDS Terminal Simulator</h1>
   <header class="h-13 min-h-[52px] bg-[#0B0F14] border-b border-[#26303D] px-4 flex items-center justify-between gap-3 text-xs select-none shrink-0">
     <div class="flex items-center gap-4 min-w-0">
       <!-- Official Uploaded MY AIR Wing Mark Logo (Clicks to Home /) -->
-      <a href="#/" id="btnReturnHomePortal" aria-label="MY AIR — Home" class="flex items-center gap-2.5 text-[#F3F4F6] hover:opacity-90 transition focus:outline-none">
+      <a href="#/" id="btnReturnHomePortal" aria-label="MY AIR — Home" class="flex items-center gap-2.5 text-[#F3F4F6] hover:opacity-90 transition">
         <img src="data:image/png;base64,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" alt="MY AIR" class="h-7 w-auto object-contain shrink-0" />
         <span id="termHeaderModeSubLabel" class="hidden sm:inline-block text-xs text-[#9CA3AF] border-l border-[#26303D] pl-2.5 whitespace-nowrap">Practice Simulator</span>
       </a>
@@ -1641,7 +1716,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           type="text"
           maxlength="14"
           aria-label="Retrieve PNR or Ticket Number"
-          placeholder="*PNR or Ticket#..."
+          placeholder="*PNR or Ticket#…"
           class="bg-[#121821] text-[#F3F4F6] border border-[#26303D] focus:border-[#A3E635] rounded px-2.5 py-1 text-[11px] font-mono w-32 focus:outline-none uppercase placeholder:text-[#9CA3AF]"
         >
         <button type="button" id="btnHeaderPnrSearch" class="ml-1 bg-[#121821] hover:bg-[#26303D] text-[#F3F4F6] font-mono font-semibold px-2 py-1 rounded text-[11px] border border-[#26303D]">
@@ -1664,7 +1739,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
       <button type="button" id="btnCycleTermTheme" class="bg-[#121821] hover:border-[#38BDF8] text-[#9CA3AF] hover:text-[#F3F4F6] border border-[#26303D] px-2.5 py-1 rounded text-xs font-mono transition cursor-pointer hidden md:inline-flex items-center gap-1" title="Cycle Terminal Theme (Obsidian / Sabre Blue / Travelport Midnight / Amber CRT)">
         <span id="termThemeCycleLabel">Theme: Obsidian</span>
       </button>
-      <button type="button" id="btnOpenShortcutsHud" class="bg-[#121821] hover:border-[#A3E635] text-[#9CA3AF] hover:text-[#F3F4F6] border border-[#26303D] px-2 py-1 rounded text-xs font-mono font-bold transition cursor-pointer hidden lg:inline-flex items-center" title="Keyboard Shortcuts HUD (?)">
+      <button type="button" id="btnOpenShortcutsHud" class="bg-[#121821] hover:border-[#A3E635] text-[#9CA3AF] hover:text-[#F3F4F6] border border-[#26303D] px-2 py-1 rounded text-xs font-mono font-bold transition cursor-pointer hidden lg:inline-flex items-center" title="Keyboard Shortcuts HUD (?)" aria-label="Open keyboard shortcuts">
         ?
       </button>
       <button type="button" id="btnOpenPnrVault" class="bg-[#121821] hover:border-[#A3E635] text-[#F3F4F6] border border-[#26303D] px-2.5 py-1 rounded text-xs font-mono transition cursor-pointer inline-flex items-center gap-1.5" title="Open Saved PNRs Local Vault">
@@ -1725,12 +1800,12 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
       <div class="flex items-center gap-1" id="workAreaTabsContainer"></div>
       <span class="text-[#26303D] hidden sm:inline">|</span>
       <select id="savedPnrQuickSelect" aria-label="Open Saved PNR" class="bg-[#0B0F14] border border-[#26303D] text-[#A3E635] font-mono text-[11px] rounded px-2 py-1 focus:border-[#A3E635] outline-none">
-        <option value="">📂 Saved PNRs (0)...</option>
+        <option value="">📂 Saved PNRs (0)…</option>
       </select>
       <span class="text-[#26303D] hidden sm:inline">|</span>
       <label for="regionalRouteSelect" class="sr-only">Quick Sample Route</label>
       <select id="regionalRouteSelect" aria-label="Quick Sample Route" class="bg-[#0B0F14] border border-[#26303D] text-[#F3F4F6] rounded px-2 py-0.5 text-[11px] font-mono focus:outline-none focus:border-[#A3E635]">
-        <option value="">Sample Routes...</option>
+        <option value="">Sample Routes…</option>
         <option value="120NOVDACDXB¥BG">120NOVDACDXB¥BG (DAC-DXB • Biman BG)</option>
         <option value="115NOVDACJED">115NOVDACJED (DAC-JED • Saudia/Biman)</option>
         <option value="115NOVDACDOH">115NOVDACDOH (DAC-DOH • Qatar Airways)</option>
@@ -1780,14 +1855,14 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           id="terminalInput"
           aria-label="Sabre GDS Command Input"
           class="w-full bg-[#121821] text-[#F3F4F6] font-mono-term text-sm font-semibold px-3 py-1.5 rounded border border-[#26303D] focus:outline-none focus:border-[#A3E635] uppercase placeholder:text-[#9CA3AF] placeholder:font-normal tracking-wide"
-          placeholder="Enter Sabre command (e.g. 120NOVDACDXB¥BG)..."
+          placeholder="Enter Sabre command (e.g. 120NOVDACDXB¥BG)…"
           autocomplete="off"
           spellcheck="false"
         >
         <div id="terminalSymbolButtonsBox" class="hidden sm:flex items-center gap-1 absolute right-2">
           <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#A3E635] px-2 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="¥" title="Insert ¥ (Cross of Lorraine / Key: =)">¥</button>
           <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#F3F4F6] px-2 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="¤" title="Insert ¤ (Change Key / Key: [)">¤</button>
-          <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#F3F4F6] px-1.5 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="*" title="Insert * (Display Key)">*</button>
+          <button type="button" class="sabre-sym-btn bg-[#0B0F14] hover:bg-[#26303D] text-[#F3F4F6] px-1.5 py-0.5 rounded text-xs font-mono font-bold border border-[#26303D]" data-sym="*" aria-label="Insert asterisk symbol" title="Insert * (Display Key)">*</button>
         </div>
       </div>
     </div>
@@ -1855,7 +1930,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
   <!-- PROGRAMMABLE F1–F12 FUNCTION KEYS & FAST PNR MACRO BAR (Visible by Default, Customizable) -->
   <div id="pfKeysBar" class="bg-[#121821] border-b border-[#26303D] px-3 py-1.5">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div id="fKeysButtonsContainer" class="flex items-center gap-1 overflow-x-auto text-[11px] font-mono py-0.5 flex-1 min-w-0">
+      <div id="fKeysButtonsContainer" class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono py-0.5 flex-1 min-w-0">
         <!-- Dynamically populated F1..F12 buttons -->
       </div>
       <div class="flex items-center gap-1.5 shrink-0 text-[11px] font-mono">
@@ -1866,7 +1941,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           🌐 Open Real Sabre PNR
         </button>
         <button type="button" id="btnLoadTicketedRefundDemoPnr" class="bg-[#0B0F14] hover:border-[#A3E635] text-[#A3E635] border border-[#26303D] font-semibold px-2.5 py-1 rounded whitespace-nowrap cursor-pointer" title="Load Ticketed Demo PNR (TKT 1762489104412 — Ready for Refund WFRA & Reissue WFRF)">
-          🎫 Practise Refund/Reissue
+          🎫 Practice Refund/Reissue
         </button>
         <button type="button" id="btnLoadRphebsDemoPnr" class="bg-[#0B0F14] hover:border-[#A3E635] text-[#F3F4F6] border border-[#26303D] px-2 py-1 rounded whitespace-nowrap cursor-pointer" title="Load Demo Family PNR (RPHEBS)">
           ⚡ Family Demo PNR
@@ -1894,7 +1969,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
         <button type="button" id="btnQuickRunWfraConfirm" class="bg-[#0B0F14] hover:border-[#A3E635] text-[#A3E635] border border-[#26303D] px-2 py-0.5 rounded cursor-pointer">2. Confirm Refund (/REF)</button>
         <button type="button" id="btnQuickRunWfrfReissue" class="bg-[#0B0F14] hover:border-[#A3E635] text-cyan-300 border border-[#26303D] px-2 py-0.5 rounded cursor-pointer">3. Reissue (WFRF &rarr; W¥PQR1)</button>
         <button type="button" id="btnQuickRunCheckT" class="bg-[#0B0F14] hover:border-[#A3E635] text-[#F3F4F6] border border-[#26303D] px-2 py-0.5 rounded cursor-pointer">Check *T</button>
-        <button type="button" id="btnCloseTktComparisonStrip" class="text-[#9CA3AF] hover:text-[#F3F4F6] px-1.5 cursor-pointer">&times;</button>
+        <button type="button" id="btnCloseTktComparisonStrip" class="text-[#9CA3AF] hover:text-[#F3F4F6] px-1.5 cursor-pointer" aria-label="Close ticket comparison strip">&times;</button>
       </div>
     </div>
   </div>
@@ -1941,7 +2016,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
               <button class="seat-btn px-2 py-0.5 rounded text-[11px] font-mono text-slate-300" data-seats="3">3</button>
               <button class="seat-btn px-2 py-0.5 rounded text-[11px] font-mono text-slate-300" data-seats="4">4</button>
             </div>
-            <button id="btnCloseVisualAvail" class="text-slate-400 hover:text-white px-1.5">&times;</button>
+            <button id="btnCloseVisualAvail" class="text-slate-400 hover:text-white px-1.5" aria-label="Close visual availability panel">&times;</button>
           </div>
         </div>
         <div id="visualFlightCardsList" class="space-y-1.5"></div>
@@ -2007,7 +2082,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           <button class="guide-filter-btn px-2 py-0.5 rounded font-medium text-slate-400 hover:text-white whitespace-nowrap" data-cat="ssr">SSR/APIS</button>
         </div>
         <div class="p-2 border-b border-slate-800/60 bg-[#080d1a]">
-          <input type="text" id="cheatSheetSearch" placeholder="Search 60+ Sabre commands..." class="w-full bg-[#03060d] text-xs px-2.5 py-1.5 rounded border border-slate-700 text-slate-200 font-mono">
+          <input type="text" id="cheatSheetSearch" placeholder="Search 60+ Sabre commands…" class="w-full bg-[#03060d] text-xs px-2.5 py-1.5 rounded border border-slate-700 text-slate-200 font-mono" aria-label="Search GDS commands">
         </div>
         <div id="cheatSheetList" class="flex-1 min-h-0 p-2.5 overflow-y-auto overscroll-contain space-y-2 text-xs"></div>
       </div>
@@ -2088,7 +2163,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
             <p class="text-xs text-slate-400">Select a real-world scenario to practice step-by-step commands</p>
           </div>
         </div>
-        <button id="btnCloseExerciseModal" class="text-slate-400 hover:text-white text-lg font-bold p-1">&times;</button>
+        <button id="btnCloseExerciseModal" class="text-slate-400 hover:text-white text-lg font-bold p-1" aria-label="Close exercise modal">&times;</button>
       </div>
 
       <!-- Modal Body / Scenarios -->
@@ -2119,7 +2194,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
             <p class="text-[11px] text-amber-200/80">Interactive QREX Ticket Settlement, Tax Breakdown, Penalty Override & Coupon Revalidation</p>
           </div>
         </div>
-        <button id="btnCloseRefundModal" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
+        <button id="btnCloseRefundModal" class="text-slate-400 hover:text-white text-lg font-bold px-2" aria-label="Close refund modal">&times;</button>
       </div>
 
       <div class="flex-1 p-4 overflow-y-auto space-y-4 text-xs">
@@ -2255,7 +2330,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
             <p class="text-[11px] text-pink-200/80">Auto-calculates exact age code (*C02-*C11 / *I01-*I23) & generates SSR INFT / CHLD</p>
           </div>
         </div>
-        <button id="btnCloseChildInfantModal" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
+        <button id="btnCloseChildInfantModal" class="text-slate-400 hover:text-white text-lg font-bold px-2" aria-label="Close child and infant modal">&times;</button>
       </div>
 
       <div class="p-4 space-y-4 text-xs overflow-y-auto">
@@ -2507,7 +2582,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           </h3>
           <p class="text-[11px] text-slate-400">Click any available green seat to assign via <code class="text-cyan-300">4G1/[SEAT]</code></p>
         </div>
-        <button id="btnCloseSeatMap" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
+        <button id="btnCloseSeatMap" class="text-slate-400 hover:text-white text-lg font-bold px-2" aria-label="Close seat map modal">&times;</button>
       </div>
 
       <div class="flex-1 p-4 overflow-y-auto flex flex-col items-center bg-[#060a12]">
@@ -2548,7 +2623,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
             <p class="text-[11px] text-slate-400 font-mono">IATA GDS AUDIT COPY • SABRE HOST (1S)</p>
           </div>
         </div>
-        <button id="btnCloseEtktReceipt" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
+        <button id="btnCloseEtktReceipt" class="text-slate-400 hover:text-white text-lg font-bold px-2" aria-label="Close e-ticket receipt modal">&times;</button>
       </div>
 
       <div id="etktReceiptBody" class="flex-1 p-5 overflow-y-auto space-y-4 text-xs">
@@ -2576,7 +2651,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
 
     <!-- SHARED STICKY GLASS HEADER -->
     <header class="sticky top-0 z-30 bg-[#0B0F14]/90 backdrop-blur-md border-b border-[#26303D] px-5 sm:px-8 h-14 min-h-[56px] flex items-center justify-between gap-4 shrink-0">
-      <a href="#/" aria-label="MY AIR — Home" class="flex items-center gap-2.5 text-[#F3F4F6] hover:opacity-90 transition focus:outline-none">
+      <a href="#/" aria-label="MY AIR — Home" class="flex items-center gap-2.5 text-[#F3F4F6] hover:opacity-90 transition">
         <img src="data:image/png;base64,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" alt="MY AIR" class="h-8 sm:h-9 w-auto object-contain shrink-0" />
         <span class="hidden md:inline-block text-xs text-[#9CA3AF] border-l border-[#26303D] pl-2.5">Practice Simulator</span>
       </a>
@@ -2706,7 +2781,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
       <section id="portalPageFeatures" class="hidden myair-route-enter flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-12 space-y-10" aria-labelledby="featuresPageHeading">
         <div class="space-y-2 border-b border-[#26303D] pb-6">
           <h1 id="featuresPageHeading" class="text-2xl sm:text-4xl font-bold text-[#F3F4F6] tracking-tight">
-            Everything you need to practise.
+            Everything you need to practice.
           </h1>
           <p class="text-base text-[#9CA3AF]">
             Explore the tools, then open the workspace you need.
@@ -2895,7 +2970,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
               <p class="text-xs font-mono text-[#38BDF8]">Aviation &amp; GDS Enthusiast &middot; Web Developer &amp; UI/UX Designer &middot; Dhaka, Bangladesh</p>
             </div>
             <p>
-              Hi, I&apos;m <strong class="text-[#F3F4F6]">Moktada As Sadar Tawha</strong>. I designed and built <strong class="text-[#F3F4F6]">MY AIR</strong> so aviation learners and ticketing professionals can practise real-world cryptic GDS entries in a fast, zero-risk desktop workspace — without needing live host access or worrying about costly booking mistakes.
+              Hi, I&apos;m <strong class="text-[#F3F4F6]">Moktada As Sadar Tawha</strong>. I designed and built <strong class="text-[#F3F4F6]">MY AIR</strong> so aviation learners and ticketing professionals can practice real-world cryptic GDS entries in a fast, zero-risk desktop workspace — without needing live host access or worrying about costly booking mistakes.
             </p>
             <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono">
               <span class="bg-[#0B0F14] border border-[#26303D] px-3 py-1.5 rounded-lg text-[#F3F4F6]">moktada200644@gmail.com</span>
@@ -2908,7 +2983,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
         <div class="bg-[#121821] border border-[#26303D] rounded-xl p-6 space-y-4 text-sm text-[#9CA3AF] leading-relaxed">
           <h2 class="text-base font-bold text-[#F3F4F6]">About the Simulator</h2>
           <p>
-            <strong class="text-[#F3F4F6]">MY AIR</strong> provides a distraction-free dual-GDS command-line simulator supporting both <strong class="text-[#A3E635]">Sabre Red 360 (1S)</strong> and <strong class="text-[#38BDF8]">Travelport+ Galileo (1G)</strong> in isolated workspaces. Practise flight availability, seat sell, multi-area PNR creation, APIS compliance, fare pricing, electronic ticketing, automated refunds (<code class="font-mono text-[#F3F4F6]">WFRA</code> / <code class="font-mono text-[#F3F4F6]">TRNE</code>), reissues (<code class="font-mono text-[#F3F4F6]">WFRF</code>), side-by-side <code class="font-mono text-[#F3F4F6]">1S &harr; 1G</code> command translation, and local PNR saving at your own pace.
+            <strong class="text-[#F3F4F6]">MY AIR</strong> provides a distraction-free dual-GDS command-line simulator supporting both <strong class="text-[#A3E635]">Sabre Red 360 (1S)</strong> and <strong class="text-[#38BDF8]">Travelport+ Galileo (1G)</strong> in isolated workspaces. Practice flight availability, seat sell, multi-area PNR creation, APIS compliance, fare pricing, electronic ticketing, automated refunds (<code class="font-mono text-[#F3F4F6]">WFRA</code> / <code class="font-mono text-[#F3F4F6]">TRNE</code>), reissues (<code class="font-mono text-[#F3F4F6]">WFRF</code>), side-by-side <code class="font-mono text-[#F3F4F6]">1S &harr; 1G</code> command translation, and local PNR saving at your own pace.
           </p>
           <p class="pt-3 border-t border-[#26303D] text-xs text-[#9CA3AF]">
             <strong class="text-[#F3F4F6]">Simulation Policy &amp; Non-Affiliation Notice:</strong> This website is an independent browser-based simulator. No real airline seats are held, no live PNRs are transmitted to airline hosts, and no real electronic tickets or financial transactions are issued. MY AIR is not affiliated with or endorsed by Sabre Corporation, Travelport (Galileo), or IATA.
@@ -2960,7 +3035,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
         <button type="button" class="geo-tab-btn bg-white text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-300 transition" data-geotab="tc1">🌎 Area 1 (TC1: Americas &amp; Caribbean)</button>
         <button type="button" class="geo-tab-btn bg-white text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-300 transition" data-geotab="tc2">🌍 Area 2 (TC2: Europe, Middle East &amp; Africa)</button>
         <button type="button" class="geo-tab-btn bg-white text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-300 transition" data-geotab="tc3">🌏 Area 3 (TC3: Asia &amp; SW Pacific)</button>
-        <button type="button" class="geo-tab-btn bg-white text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-300 transition" data-geotab="gi">🧭 10 IATA Global Indicators (WH, EH, AT, PA...)</button>
+        <button type="button" class="geo-tab-btn bg-white text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-300 transition" data-geotab="gi">🧭 10 IATA Global Indicators (WH, EH, AT, PA…)</button>
       </div>
 
       <!-- Scrollable Atlas Content -->
@@ -3129,7 +3204,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           <h3 class="font-bold text-white text-sm">⚡ MY AIR — IATA NDC Level 4 XML / JSON Schema Inspector</h3>
           <p class="text-[11px] text-purple-200/80">Live IATA New Distribution Capability payload synced with your PNR</p>
         </div>
-        <button type="button" id="btnCloseNdcModal" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
+        <button type="button" id="btnCloseNdcModal" class="text-slate-400 hover:text-white text-lg font-bold px-2" aria-label="Close NDC modal">&times;</button>
       </div>
       <div class="p-3 bg-[#070c17] border-b border-slate-800 flex items-center gap-2 text-xs">
         <button type="button" class="ndc-schema-tab bg-purple-600 text-white font-mono font-bold px-3 py-1 rounded" data-schema="AirShoppingRQ">1. AirShoppingRQ</button>
@@ -3183,7 +3258,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
           <input
             id="dirSearchInput"
             type="text"
-            placeholder="Instant search country, city, or 3-letter code..."
+            placeholder="Instant search country, city, or 3-letter code…"
             class="bg-white border border-slate-300 focus:border-teal-600 rounded-lg px-3 py-1.5 text-xs w-56 sm:w-64 focus:outline-none font-medium"
           >
         </div>
@@ -3318,7 +3393,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
             <div class="space-y-2.5">
               <div>
                 <label class="text-[11px] text-[#9CA3AF] block mb-1">Passenger / Explorer Name:</label>
-                <input id="viralTravelerNameInput" type="text" value="MOKTADA AS SADAR TAWHA" placeholder="Enter your full name..." class="w-full bg-[#0B0F14] border border-[#26303D] focus:border-[#26303D] rounded-lg px-3 py-1.5 text-xs text-white font-bold focus:outline-none">
+                <input id="viralTravelerNameInput" type="text" value="MOKTADA AS SADAR TAWHA" placeholder="Enter your full name…" class="w-full bg-[#0B0F14] border border-[#26303D] focus:border-[#26303D] rounded-lg px-3 py-1.5 text-xs text-white font-bold focus:outline-none">
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -3355,7 +3430,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
                     📷 Upload Traveler Photo
                   </label>
                   <input id="viralPhotoUploadInput" type="file" accept="image/*" class="hidden">
-                  <button type="button" id="btnViralClearPhoto" class="bg-[#EF4444]/15 hover:bg-[#EF4444] text-[#EF4444] hover:text-white border border-[#EF4444]/40 px-2.5 py-1.5 rounded-lg text-[11px]" title="Remove Photo">&times;</button>
+                  <button type="button" id="btnViralClearPhoto" class="bg-[#EF4444]/15 hover:bg-[#EF4444] text-[#EF4444] hover:text-white border border-[#EF4444]/40 px-2.5 py-1.5 rounded-lg text-[11px]" title="Remove Photo" aria-label="Clear uploaded photo">&times;</button>
                 </div>
               </div>
 
@@ -3386,7 +3461,7 @@ code, pre { font-family: 'Fira Code', Consolas, monospace; }
                 <button type="button" id="btnViralSelectAll64" class="text-[10px] bg-[#EF4444]/15 hover:bg-[#EF4444] text-[#EF4444] hover:text-white border border-[#EF4444]/40 px-2 py-0.5 rounded font-bold">All 64</button>
               </div>
             </div>
-            <input id="viralDistrictSearchInput" type="text" placeholder="Search district (e.g., Dhaka, Sylhet, Bandarban)..." class="w-full bg-[#0B0F14] border border-[#26303D] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none">
+            <input id="viralDistrictSearchInput" type="text" placeholder="Search district (e.g., Dhaka, Sylhet, Bandarban)…" class="w-full bg-[#0B0F14] border border-[#26303D] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none">
             <div id="viralDistrictsListContainer" class="flex-1 overflow-y-auto max-h-48 grid grid-cols-2 gap-1 pr-1 pt-1"></div>
           </div>
         </div>
@@ -3877,7 +3952,7 @@ PHONES
     <div class="bg-[#f8fafc] text-[#0f172a] border border-[#cbd5e1] rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-xs">
       <div class="bg-[#e2e8f0] border-b border-[#cbd5e1] px-4 py-2.5 flex items-center justify-between">
         <h3 id="sabreWpSubModalTitle" class="font-bold text-sm text-[#0f172a] uppercase tracking-wide">TAXES/FEES/CHARGES &amp; FARE CALC</h3>
-        <button type="button" id="btnCloseSabreWpSubModal" class="text-[#475569] hover:text-[#0f172a] font-bold text-base px-2">&times;</button>
+        <button type="button" id="btnCloseSabreWpSubModal" class="text-[#475569] hover:text-[#0f172a] font-bold text-base px-2" aria-label="Close Sabre WP sub-modal">&times;</button>
       </div>
       <div id="sabreWpSubModalBody" class="p-4 overflow-y-auto space-y-4 flex-1 font-mono text-xs"></div>
       <div class="bg-[#f1f5f9] border-t border-[#cbd5e1] px-4 py-2.5 flex items-center justify-end gap-2">
@@ -4613,7 +4688,7 @@ PHONES
       const routeSel = document.getElementById('regionalRouteSelect');
       if (routeSel) {
         const list = activeGdsSystem === 'GALILEO' ? GALILEO_SAMPLE_ROUTES : SABRE_SAMPLE_ROUTES;
-        routeSel.innerHTML = `<option value="">Sample Routes (${activeGdsSystem === 'GALILEO' ? '1G' : '1S'})...</option>` +
+        routeSel.innerHTML = `<option value="">Sample Routes (${activeGdsSystem === 'GALILEO' ? '1G' : '1S'})…</option>` +
           list.map(r => `<option value="${r.value}">${r.label}</option>`).join('');
       }
 
@@ -4699,7 +4774,7 @@ PHONES
       const realImpBtn = document.getElementById('btnOpenRealSabreImporter');
       if (realImpBtn) realImpBtn.textContent = isGal ? '🌐 Open Galileo PNR' : '🌐 Open Real Sabre PNR';
       const refDemoBtn = document.getElementById('btnLoadTicketedRefundDemoPnr');
-      if (refDemoBtn) refDemoBtn.textContent = isGal ? '🎫 Galileo Refund/Void' : '🎫 Practise Refund/Reissue';
+      if (refDemoBtn) refDemoBtn.textContent = isGal ? '🎫 Galileo Refund/Void' : '🎫 Practice Refund/Reissue';
 
       // Update Practical Exam Task Bar & Exam Centre Card
       const examTitle = document.getElementById('examCardPracticalTitle');
@@ -8874,7 +8949,7 @@ PHONES
         triggerMissingPrerequisiteNotice(
           cmd,
           'NO MATCHING ELECTRONIC TICKET FOUND IN ACTIVE PNR FOR REFUND',
-          ['ISSUED 13-DIGIT E-TICKET (*T) OR CLICK [🎫 Practise Refund/Reissue] ABOVE'],
+          ['ISSUED 13-DIGIT E-TICKET (*T) OR CLICK [🎫 Practice Refund/Reissue] ABOVE'],
           draft.ticketNumber ? `WFRA${draft.ticketNumber.replace(/-/g, '')}` : 'WFRA1762489104412',
           'Run Refund on Demo Ticket 1762489104412 or Load Ticketed Demo PNR'
         );
@@ -9161,7 +9236,7 @@ PHONES
         triggerMissingPrerequisiteNotice(
           cmd,
           'NO ACTIVE ELECTRONIC TICKET IN PNR TO VOID',
-          ['ISSUED E-TICKET ON LINE 2 OF *T (OR CLICK [🎫 Practise Refund/Reissue] ABOVE)'],
+          ['ISSUED E-TICKET ON LINE 2 OF *T (OR CLICK [🎫 Practice Refund/Reissue] ABOVE)'],
           'W¥PQ1N1.1¥ABG¥FINVAGT¥KP7¥ETR¥ER',
           'Issue E-Ticket or Load Ticketed Demo PNR First'
         );
@@ -10953,7 +11028,7 @@ PHONES
       if (!sel) return;
       const activeVault = getActiveContextVault();
       const ctxLabel = currentWorkspaceContextTracker === 'EXAM' ? 'Exam PNRs' : (currentWorkspaceContextTracker === 'GUIDED' ? 'Guided PNRs' : 'Saved PNRs');
-      sel.innerHTML = `<option value="">📂 ${ctxLabel} (${activeVault.length})...</option>` +
+      sel.innerHTML = `<option value="">📂 ${ctxLabel} (${activeVault.length})…</option>` +
         activeVault.map((p, idx) => {
           const pax = p.names?.[0]?.fullName || 'PAX';
           const seg = p.segments?.[0] ? `${p.segments[0].orig}-${p.segments[0].dest}` : '';
@@ -16097,7 +16172,7 @@ HEALTH   : ${info.health}`
             {
               title: 'PNR Creation & Work Areas A–F',
               desc: 'Build complete Passenger Name Records with PRINT elements, remarks, and 6-character record locators.',
-              actionLabel: 'Practise PNR Creation',
+              actionLabel: 'Practice PNR Creation',
               route: '/terminal',
               icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>'
             },
@@ -16111,14 +16186,14 @@ HEALTH   : ${info.health}`
             {
               title: 'APIS & Electronic Ticketing',
               desc: 'Enter mandatory 3DOCS, 3CTCM, and 3CTCE (or Galileo SI.P1/SSRDOCS) SSRs and issue 13-digit E-Tickets.',
-              actionLabel: 'Practise Ticketing',
+              actionLabel: 'Practice Ticketing',
               route: '/terminal',
               icon: '<path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M2 12h20"/>'
             },
             {
               title: 'Void, Automated Refund & Reissue',
-              desc: 'Practise same-day voids (WV2 / TRV), automated refunds (WFRA / TRNE), and itinerary reissues (WFRF -> *PQR).',
-              actionLabel: 'Practise Refunds',
+              desc: 'Practice same-day voids (WV2 / TRV), automated refunds (WFRA / TRNE), and itinerary reissues (WFRF -> *PQR).',
+              actionLabel: 'Practice Refunds',
               route: '/terminal',
               icon: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
             }
@@ -16165,7 +16240,7 @@ HEALTH   : ${info.health}`
             {
               title: 'Automated Reissue (WFRF & W¥PQR)',
               desc: 'Calculate fare and tax differences via WFRF, inspect retained PQR records (*PQR), and reissue tickets.',
-              actionLabel: 'Practise Reissue',
+              actionLabel: 'Practice Reissue',
               modalTarget: 'qrex-reissue',
               icon: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'
             },
@@ -16178,7 +16253,7 @@ HEALTH   : ${info.health}`
             },
             {
               title: 'ADM Prevention & BSPlink Lab',
-              desc: 'Review 12 common causes of Agency Debit Memos under IATA Resolution 850m and practise dispute workflows.',
+              desc: 'Review 12 common causes of Agency Debit Memos under IATA Resolution 850m and practice dispute workflows.',
               actionLabel: 'Open ADM Guide',
               modalTarget: 'adm-shield',
               icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
@@ -17986,7 +18061,7 @@ HEALTH   : ${info.health}`
                 class="fk-edit-cmd w-full bg-[#0B0F14] border border-[#26303D] focus:border-[#A3E635] rounded px-2.5 py-1.5 font-mono text-xs text-[#A3E635] outline-none"
                 data-idx="${idx}"
                 value="${fk.cmd.replace(/"/g, '&quot;')}"
-                placeholder="Enter Sabre command or ';' separated Fast PNR macro..."
+                placeholder="Enter Sabre command or ';' separated Fast PNR macro…"
               >
             </div>
           </div>
@@ -18353,7 +18428,7 @@ HEALTH   : ${info.health}`
         <button type="button" id="btnCloseGdsTranslator" class="text-[#9CA3AF] hover:text-[#F3F4F6] text-lg font-bold px-2 cursor-pointer" aria-label="Close">&times;</button>
       </div>
       <div class="p-4 border-b border-[#26303D] bg-[#0B0F14]/80">
-        <input id="gdsTranslatorSearch" type="text" placeholder="Search workflow or type any Sabre / Galileo entry (e.g. availability, WPNCB, FQBB, 3DOCS, TKP, refund)..." class="w-full bg-[#121821] border border-[#26303D] focus:border-[#38BDF8] rounded-lg px-3.5 py-2 text-xs font-mono text-[#F3F4F6] focus:outline-none placeholder:text-[#9CA3AF]">
+        <input id="gdsTranslatorSearch" type="text" placeholder="Search workflow or type any Sabre / Galileo entry (e.g. availability, WPNCB, FQBB, 3DOCS, TKP, refund)…" class="w-full bg-[#121821] border border-[#26303D] focus:border-[#38BDF8] rounded-lg px-3.5 py-2 text-xs font-mono text-[#F3F4F6] focus:outline-none placeholder:text-[#9CA3AF]">
       </div>
       <div class="flex-1 overflow-y-auto p-4">
         <div class="grid grid-cols-12 gap-2 px-3 pb-2 text-[10px] font-mono uppercase text-[#9CA3AF] border-b border-[#26303D]">
@@ -18377,7 +18452,7 @@ HEALTH   : ${info.health}`
     <div class="cockpit-glass-panel border border-[#26303D] rounded-xl max-w-xl w-full overflow-hidden text-[#F3F4F6]">
       <div class="px-4 py-3 border-b border-[#26303D] flex items-center gap-2.5">
         <span class="text-xs font-mono text-[#A3E635] font-bold">&gt;_</span>
-        <input id="cmdPaletteInput" type="text" autocomplete="off" placeholder="Jump to page, switch Sabre/Galileo, or type a GDS command..." class="flex-1 bg-transparent text-sm text-[#F3F4F6] focus:outline-none placeholder:text-[#9CA3AF] font-mono">
+        <input id="cmdPaletteInput" type="text" autocomplete="off" placeholder="Jump to page, switch Sabre/Galileo, or type a GDS command…" class="flex-1 bg-transparent text-sm text-[#F3F4F6] focus:outline-none placeholder:text-[#9CA3AF] font-mono">
         <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-[#121821] border border-[#26303D] rounded text-[#9CA3AF]">ESC</kbd>
       </div>
       <div id="cmdPaletteList" class="max-h-80 overflow-y-auto p-2 space-y-1 text-xs"></div>
@@ -19035,7 +19110,7 @@ HEALTH   : ${info.health}`
           <span class="px-2 py-0.5 rounded bg-[#38BDF8] text-[#0B0F14] font-mono font-bold text-[11px]">1G</span>
           <div>
             <h3 class="text-sm sm:text-base font-bold text-[#F3F4F6]">Split-Screen Live Dual-GDS Cockpit</h3>
-            <p class="text-[11px] text-[#9CA3AF]">Practise Sabre Red 360 (Left) &amp; Travelport+ Galileo (Right) side-by-side on one screen</p>
+            <p class="text-[11px] text-[#9CA3AF]">Practice Sabre Red 360 (Left) &amp; Travelport+ Galileo (Right) side-by-side on one screen</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5 text-xs font-mono">
@@ -19063,7 +19138,7 @@ HEALTH   : ${info.health}`
           <div id="splitSabreOut" class="split-pane-scroll flex-1 overflow-y-auto p-3.5 font-mono text-xs space-y-2 text-[#F3F4F6]"></div>
           <div class="p-2.5 bg-[#121821] border-t border-[#26303D] flex items-center gap-2">
             <span class="font-mono text-xs font-bold text-[#A3E635]">1S&gt;</span>
-            <input id="splitSabreInp" type="text" placeholder="Sabre entry (e.g. 120NOVDACDXB¥BG)..." autocomplete="off" class="flex-1 bg-[#0B0F14] border border-[#26303D] focus:border-[#A3E635] rounded px-2.5 py-1.5 font-mono text-xs text-[#F3F4F6] uppercase focus:outline-none">
+            <input id="splitSabreInp" type="text" placeholder="Sabre entry (e.g. 120NOVDACDXB¥BG)…" autocomplete="off" class="flex-1 bg-[#0B0F14] border border-[#26303D] focus:border-[#A3E635] rounded px-2.5 py-1.5 font-mono text-xs text-[#F3F4F6] uppercase focus:outline-none">
             <button type="button" id="btnSplitSabreRun" class="bg-[#A3E635] hover:opacity-90 text-[#0B0F14] font-mono font-bold px-3 py-1.5 rounded text-xs cursor-pointer">Run</button>
           </div>
         </div>
@@ -19082,7 +19157,7 @@ HEALTH   : ${info.health}`
           <div id="splitGalileoOut" class="split-pane-scroll flex-1 overflow-y-auto p-3.5 font-mono text-xs space-y-2 text-[#F3F4F6]"></div>
           <div class="p-2.5 bg-[#121821] border-t border-[#26303D] flex items-center gap-2">
             <span class="font-mono text-xs font-bold text-[#38BDF8]">1G&gt;</span>
-            <input id="splitGalileoInp" type="text" placeholder="Galileo entry (e.g. A20NOVDACDXB/BG)..." autocomplete="off" class="flex-1 bg-[#0B0F14] border border-[#26303D] focus:border-[#38BDF8] rounded px-2.5 py-1.5 font-mono text-xs text-[#F3F4F6] uppercase focus:outline-none">
+            <input id="splitGalileoInp" type="text" placeholder="Galileo entry (e.g. A20NOVDACDXB/BG)…" autocomplete="off" class="flex-1 bg-[#0B0F14] border border-[#26303D] focus:border-[#38BDF8] rounded px-2.5 py-1.5 font-mono text-xs text-[#F3F4F6] uppercase focus:outline-none">
             <button type="button" id="btnSplitGalileoRun" class="bg-[#38BDF8] hover:opacity-90 text-[#0B0F14] font-mono font-bold px-3 py-1.5 rounded text-xs cursor-pointer">Run</button>
           </div>
         </div>
@@ -19819,7 +19894,7 @@ HEALTH   : ${info.health}`
             <h4 class="font-bold text-[#F3F4F6] text-sm">6. IATA Airport, Airline &amp; 3-Digit Stock Decoder</h4>
             <span class="font-mono text-[10px] text-[#A3E635]">W/* / .A</span>
           </div>
-          <input id="iataDecoderInput" type="text" placeholder="Type code or name (e.g. DAC, 997, 176, EK, LHR, QR, 157)..." class="w-full bg-[#0B0F14] border border-[#26303D] focus:border-[#A3E635] rounded-lg px-3 py-1.5 font-mono text-[#F3F4F6] focus:outline-none">
+          <input id="iataDecoderInput" type="text" placeholder="Type code or name (e.g. DAC, 997, 176, EK, LHR, QR, 157)…" class="w-full bg-[#0B0F14] border border-[#26303D] focus:border-[#A3E635] rounded-lg px-3 py-1.5 font-mono text-[#F3F4F6] focus:outline-none">
           <div id="iataDecoderResults" class="space-y-1.5 max-h-40 overflow-y-auto font-mono text-[11px]"></div>
         </div>
 
@@ -20279,5 +20354,59 @@ HEALTH   : ${info.health}`
       });
     })();
   </script>
+
+<script>
+(function() {
+  function autoLabelControls(root) {
+    var controls = (root || document).querySelectorAll('input, select, textarea');
+    controls.forEach(function(el) {
+      if (el.type === 'hidden') return;
+      if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+      if (el.id && document.querySelector('label[for="' + CSS.escape(el.id) + '"]')) return;
+      var label = '';
+      if (el.placeholder) {
+        label = el.placeholder.replace(/[.…]+$/, '').trim();
+      } else if (el.getAttribute('title')) {
+        label = el.getAttribute('title').trim();
+      } else if (el.tagName === 'SELECT' && el.options && el.options.length > 0) {
+        label = (el.options[0].text || '').replace(/[.…]+$/, '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\s]+/u, '').trim();
+      } else if (el.id) {
+        label = el.id.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ').trim();
+      }
+      if (label) el.setAttribute('aria-label', label);
+    });
+  }
+
+  function cleanTofuGlyphs() {
+    var btns = document.querySelectorAll('#fKeysButtonsContainer button');
+    btns.forEach(function(btn) {
+      btn.childNodes.forEach(function(node) {
+        if (node.nodeType === Node.TEXT_NODE && /[\uE000-\uF8FF\uFFFD]/.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(/[\uE000-\uF8FF\uFFFD]/g, '').replace(/\s{2,}/g, ' ').trim();
+        }
+      });
+    });
+  }
+
+  function applyAuditRuntimeFixes() {
+    autoLabelControls(document);
+    cleanTofuGlyphs();
+    var fk = document.getElementById('fKeysButtonsContainer');
+    if (fk && !fk.dataset.tofuObserver) {
+      fk.dataset.tofuObserver = '1';
+      new MutationObserver(cleanTofuGlyphs).observe(fk, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyAuditRuntimeFixes);
+  } else {
+    applyAuditRuntimeFixes();
+  }
+  window.addEventListener('hashchange', function() {
+    setTimeout(applyAuditRuntimeFixes, 120);
+  });
+})();
+</script>
 </body>
 </html>
